@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Питомец · Выбор входа</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f9;color:#1e2237;font:16px/1.45 'Suisse Intl',sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;gap:6vw;padding:24px}main{max-width:380px}h1{font-size:38px;line-height:1.08;margin:12px 0 24px}label,select{display:block;width:100%}select{font:inherit;padding:12px;border:0;border-radius:12px;background:white;color:inherit;margin:6px 0 20px}iframe{border:0;border-radius:40px;box-shadow:0 12px 52px #22335522;max-width:100%}a,b{color:#5945cf}p{min-height:72px}@media(max-width:820px){body{flex-direction:column;padding:16px}main{width:100%}h1{font-size:28px}}
+</style>
+<main><b>Питомец · 24 декабря 2026 · Демо</b><h1>Как найти запись</h1>
+<label>Расположение<select id="variant"><option value="rail">Д · Лента записей и услуг</option><option value="tiles">Г · В карточках услуг</option><option value="card">А · Над питомцами</option><option value="header">Б · В шапке</option><option value="below">В · Перед услугами</option></select></label>
+<label>Состояние<select id="scenario"><option value="mocks&visits=one">Два питомца, запись у Чарли</option><option value="mocks&visits=two">Два питомца, две записи</option><option value="empty&visits=one">Без питомца, одна запись</option><option value="empty&visits=none">Без питомца и записей</option><option value="demo&visits=one">Один питомец, одна запись</option><option value="demo&visits=past">Только история</option><option value="mocks&visits=none">Два питомца, записей нет</option></select></label>
+<label>Экран<select id="size"><option>812</option><option>667</option></select></label>
+<p>Найдите время ближайшего визита. Откройте все записи и проверьте историю. В варианте Д нажимайте «Профиль», чтобы переключать состояния по кругу.</p><a target="_blank" rel="noopener">Открыть на весь экран ↗</a></main>
+<iframe title="Демо приложения" width="375" height="812"></iframe>
+<script>
+function update(){
+const url='./?state='+scenario.value+'&v='+variant.value;
+document.querySelector('a').href=url;
+const phone=document.querySelector('iframe');
+phone.height=document.querySelector('#size').value;
+phone.src=url+'&frame=1'
+}
+document.onchange=update;update()
+</script></html>
