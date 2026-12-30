@@ -1,6 +1,6 @@
 import {mountMap,clearMap} from './places.js'
-import {management,begin,resume,manageAction} from './manage.js?v=50';
-import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js?v=50';
+import {management,begin,resume,manageAction} from './manage.js?v=51';
+import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js?v=51';
 let focusVisit=null, railOffset=0;
 const railPositions=()=>Object.fromEntries([...document.querySelectorAll('.service-rail,.visit-rail')].map(r=>[r.className,r.scrollLeft]));
 let showHistory=false, returnScroll=0;
@@ -1489,11 +1489,12 @@ function showDemoHint(){
   if(!profile)return;
   const hint=document.createElement('aside');
   hint.className='demo-hint';
-  hint.innerHTML=`<strong>Только для проверки прототипа</strong>
-    <p id="demo-help">В демо кнопка «Профиль» переключает сценарии по кругу. В приложении этой функции не будет.</p>
+  hint.innerHTML=`<div class="demo-notice" id="demo-notice">Служебная подсказка для прототипа<br>Не является частью интерфейса приложения</div>
+    <div class="demo-card"><strong>Как переключать записи в демо</strong>
+    <p id="demo-help">Нажимайте «Профиль», чтобы переключать сценарии по кругу.</p>
     <p>Нет записей → одна → две → три → только прошедшие → снова нет записей.</p>
     <a href="scenarios.html">Выбрать сценарий</a>
-    <button class="demo-ok">Понятно</button><button class="demo-hide">Больше не показывать</button>`;
+    <button class="demo-ok" aria-describedby="demo-notice demo-help">Понятно</button><button class="demo-hide">Больше не показывать</button></div>`;
   nav.append(hint);
   nav.classList.add('demo-active');
   profile.setAttribute('aria-describedby','demo-help');

@@ -2,7 +2,7 @@
    без сети. Версию CACHE менять при каждой выкатке — иначе у проверяющего
    останется старая сборка, и он найдёт уже исправленные баги. */
 
-const CACHE = 'demo-FcHkABzZ-visits-v50';
+const CACHE = 'demo-FcHkABzZ-visits-v51';
 const SHELL = [ 'icons/sec-care.svg','icons/calendar-24.svg','icons/calendar-add.svg','icons/srv-history.svg',
   'icons/map-pin-vet247.svg','icons/map-pin-grooming.svg',
   './', 'icons/phone-call.svg', 'index.html', 'styles.css','booking.css','places.js','leaflet/leaflet.css','leaflet/leaflet.js','img/yc-clinic.png','img/vetsy-start.png','img/vetsy-pay.png','img/vetsy-choose.png','img/vetsy-clinic.png','img/empty-pet.png','img/visit-error.png', 'fonts.css', 'tokens.css', 'app.js', 'visits.js', 'manage.js', 'data.js', 'pets.js', 'treat.js', 'tab-icons.js',
