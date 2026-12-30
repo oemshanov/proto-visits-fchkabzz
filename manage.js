@@ -118,7 +118,9 @@ export function management(){
    buttons=foot(btn('retry','Повторить'))
  }else{
    const contextual=!['classic','compact'].includes(actionLayout)
-   const note=sample==='note'&&!past?'<aside class="clinic-alert">Перед первым визитом возьмите с собой паспорт для заключения договора с клиникой.</aside>':''
+   const reminder=online?'После оплаты вам придёт СМС со ссылкой на консультацию. Откройте её в назначенное время.':
+     sample==='note'?'Перед первым визитом возьмите с собой паспорт для заключения договора с клиникой.':''
+   const note=!past&&reminder?`<aside class="clinic-alert">${reminder}</aside>`:''
    const calendar=contextual&&!past?'<button class="visit-add-date" data-act="calendar" aria-label="Добавить в календарь" title="Добавить в календарь"><img src="icons/calendar-add.svg" width="20" height="20" alt=""></button>':''
    const actions=past?'<button class="vsmall visit-again" data-act="repeat">Записаться снова</button>':
      contextual?'<div class="visit-controls"><button class="vsmall" data-act="move">Перенести</button><button class="vsmall" data-act="cancel">Отменить запись</button></div>':
