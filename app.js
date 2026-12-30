@@ -1,6 +1,6 @@
 import {mountMap,clearMap} from './places.js'
-import {management,begin,resume,manageAction} from './manage.js';
-import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js';
+import {management,begin,resume,manageAction} from './manage.js?v=49';
+import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js?v=49';
 let focusVisit=null, railOffset=0;
 const railPositions=()=>Object.fromEntries([...document.querySelectorAll('.service-rail,.visit-rail')].map(r=>[r.className,r.scrollLeft]));
 let showHistory=false, returnScroll=0;
@@ -1033,7 +1033,7 @@ const ACTIONS = {
     if (['visits','manage'].includes(state.screen) && btn.hasAttribute('aria-current')) return ACTIONS['visits-back']();
     if (btn.dataset.value !== 'profile'||state.screen==='manage') return;
     if (variant==='rail' && ['empty','added','visits'].includes(state.screen)) {
-      clearHistory();nextDemo();
+      clearHistory();const demoLabel=nextDemo();
       railOffset=0; focusVisit=null; showHistory=opensHistory();
       const view=el('#view');
       if(state.screen==='visits') { render(); }
@@ -1045,6 +1045,7 @@ const ACTIONS = {
         rail.replaceWith(template.content.querySelector('.service-rail'));
         bindRail(view,0);
       }
+      toast(demoLabel);
       return;
     }
     sheet = null; pending = ''; breedQuery = ''; crop = null; alert_ = null; photoSrc = SRC; panel = null; ios = null;
@@ -1462,6 +1463,42 @@ if(preview==='calendar'||preview==='repeat'){
 if(historyDemo&&scenario==='empty')Object.assign(filters,{service:'grooming'})
 if(historyDemo){state.screen='visits';state.pets=mockPets().slice(0,2);showHistory=true}
 render();
+
+function showDemoHint(){
+  const key='demo-FcHkABzZ-visits-hide-hint';
+  try { if(localStorage.getItem(key)==='1')return; } catch {}
+  const nav=el('#tabbar'), profile=nav.querySelector('.tab--profile');
+  if(!profile)return;
+  const hint=document.createElement('aside');
+  hint.className='demo-hint';
+  hint.innerHTML=`<strong>Как переключать записи в демо</strong>
+    <p id="demo-help">Нажимайте «Профиль», чтобы увидеть одну, две и три записи, затем только прошедшие. Ещё одно нажатие вернёт пустой список.</p>
+    <button class="demo-ok">Понятно</button><button class="demo-hide">Больше не показывать</button>`;
+  nav.append(hint);
+  nav.classList.add('demo-active');
+  profile.setAttribute('aria-describedby','demo-help');
+  const blocked=[...el('.app').children,...nav.querySelectorAll('.tab')].filter(x=>x!==nav&&x!==profile&&!x.inert);
+  blocked.forEach(x=>x.inert=true);
+  const close=()=>{
+    blocked.forEach(x=>x.inert=false);
+    profile.removeAttribute('aria-describedby');
+    profile.removeEventListener('click',close);
+    document.removeEventListener('keydown',escapeHint);
+    nav.classList.remove('demo-active');
+    hint.remove();
+    profile.focus({preventScroll:true});
+  };
+  const escapeHint=e=>{if(e.key==='Escape')close()};
+  document.addEventListener('keydown',escapeHint);
+  profile.addEventListener('click',close);
+  hint.querySelector('.demo-hide').onclick=()=>{
+    try { localStorage.setItem(key,'1'); } catch {}
+    close();
+  };
+  hint.querySelector('.demo-ok').onclick=close;
+  hint.querySelector('.demo-ok').focus({preventScroll:true});
+}
+if(installed&&!preview)showDemoHint();
 
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {

@@ -157,6 +157,19 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   border-radius: var(--r-screen) var(--r-screen) 0 0; box-shadow: var(--shadow-tabbar);
 }
 .tabbar__tabs { display: flex; width: calc(100% - 16px); }
+.tabbar.demo-active { z-index: 100; }
+.demo-active .tab--profile { position:relative; z-index:1; background:white; border-radius:12px;
+  box-shadow:0 0 0 4px white,0 0 0 200vmax rgba(12,21,32,.59); }
+.demo-active .tab--profile span { color:black; }
+.demo-active .tab--profile svg path { fill:black; }
+.demo-hint { position:absolute; z-index:2; bottom:calc(100% + 15px); right:12px; width:335px;
+  padding:20px 20px 8px; background:white; border-radius:20px; color:black; }
+.demo-hint::after { content:""; position:absolute; bottom:-7px; right:calc((100cqw - 16px)/12 - 12px);
+  width:16px; height:16px; background:white; transform:rotate(45deg); }
+.demo-hint strong { font:var(--t-17-semi); }
+.demo-hint p { margin:8px 0 16px; font:var(--t-14-reg); }
+.demo-hint button { display:block; width:100%; min-height:44px; font:var(--t-14-med); }
+.demo-hint .demo-ok { background:black; color:white; border-radius:24px; }
 .tab { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 0; }
 .tab__icon { display: block; width: 24px; height: 24px; }

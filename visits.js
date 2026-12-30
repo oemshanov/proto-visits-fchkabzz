@@ -1,4 +1,5 @@
 const params = new URLSearchParams(location.search);
+const reviewStart=params.get('demo')==='review';
 export const preview=params.get('review');
 export const scenario=params.get('case');
 export const clinicExample=id=>id==='v1'&&preview==='clinic'?scenario:null;
@@ -31,7 +32,7 @@ function setMode(value){
   changes=[];pending=null;
 }
 function persist(){
-  if(!installed)return;
+  if(!installed||reviewStart)return;
   try{localStorage.setItem(cacheKey,JSON.stringify({mode,changes,pending}))}catch{}
 }
 export const lookup=id=>[...future,...past].find(r=>r[5]===id);
@@ -72,9 +73,9 @@ export function confirmUpdate(){
   if(!pending)return;
   const id=apply(pending);pending=null;persist();return id;
 }
-setMode(params.get('visits'));
+setMode(reviewStart?'none':params.get('visits')??(installed?'none':'two'));
 if(historyDemo&&scenario==='empty')past=past.filter(r=>r[4]!=='grooming');
-if(installed){
+if(installed&&!reviewStart){
   try{
     const old=JSON.parse(localStorage.getItem(cacheKey));
     if(old){
@@ -84,7 +85,7 @@ if(installed){
       if(op && upcoming.some(r=>r[4]===op.channel) && ['move','cancel','new'].includes(op.kind) &&
         (op.kind==='cancel'||available(op.channel).includes(op.time))) pending=op;
     }
-  }catch{setMode('two')}
+  }catch{setMode('none')}
 }
 export function nextDemo(){
   setMode(modes[(modes.indexOf(mode)+1)%modes.length]);
@@ -94,6 +95,7 @@ export function nextDemo(){
     url.searchParams.set('visits',mode);
     history.replaceState(null,'',url);
   }
+  return {none:'Нет записей',one:'1 предстоящая запись',two:'2 предстоящие записи',many:'3 предстоящие записи',past:'Только прошедшие записи'}[mode];
 }
 export const headerLink = '<button class="visit-link" data-act="visits">Мои записи</button>';
 function line([time,title,note,name,icon,id], pets){
