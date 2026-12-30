@@ -213,3 +213,7 @@
 .event-sheet input[type=checkbox]{flex-shrink:0}
 @media(max-width:359px){.event-sheet section{padding:0 10px}.event-sheet section>*{font-size:15px;gap:4px}.event-sheet input[type=date],.event-sheet input[type=time]{padding:0 5px;min-width:58px}}
 .event-sheet section>input[aria-label="Место"]{background:transparent;font-size:16px}
+
+.visit-controls .visit-connect{background:#000;color:white}
+.visit-docs>b{font:var(--t-17-semi)}
+.visit-docs .vsmall{justify-content:flex-start;gap:6px;padding:0 16px}

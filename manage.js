@@ -1,5 +1,5 @@
 import {placesPage} from './places.js'
-import {lookup,previous,pending,available,enqueue,confirmUpdate,data,range,badge,clinicExample} from './visits.js?v=51'
+import {lookup,previous,pending,available,enqueue,confirmUpdate,data,range,badge,clinicExample} from './visits.js?v=52'
 let id,k,step,origin,kind,provider,stack,day,selected
 export function begin(key,channel,from){
  day=selected='';id=key;k=lookup(id)?.[4]||channel;origin=from;stack=[];kind='new'
@@ -32,7 +32,7 @@ export function manageAction(a,value){
    }
    return {id:result,cancelled:operation==='cancel',fromServices}
  }
- if(a==='cancel'&&clinicExample(id)==='operator')return {blocked:true,cancel:true}
+ if(a==='cancel'&&['phone','operator'].includes(clinicExample(id)))return {blocked:true,cancel:true}
  if(a==='move'&&k==='vet247')return {blocked:true}
  stack.push(step)
  if(a==='select-place')step='clinic'
@@ -118,16 +118,18 @@ export function management(){
    buttons=foot(btn('retry','Повторить'))
  }else{
    const contextual=!['classic','compact'].includes(actionLayout)
-   const reminder=online?'После оплаты вам придёт СМС со ссылкой на консультацию. Откройте её в назначенное время.':
+   const withLink=online&&actionLayout==='connect'&&!past
+   const connect=withLink?'<button class="vsmall visit-connect" data-act="connect-demo">Подключиться</button>':''
+   const reminder=withLink?'В назначенное время нажмите «Подключиться». Ссылка также придёт в СМС после оплаты.':online?'После оплаты вам придёт СМС со ссылкой на консультацию. Откройте её в назначенное время.':
      sample==='note'?'Перед первым визитом возьмите с собой паспорт для заключения договора с клиникой.':''
    const note=!past&&reminder?`<aside class="clinic-alert">${reminder}</aside>`:''
    const calendar=contextual&&!past?'<button class="visit-add-date" data-act="calendar" aria-label="Добавить в календарь" title="Добавить в календарь"><img src="icons/calendar-add.svg" width="20" height="20" alt=""></button>':''
    const actions=past?'<button class="vsmall visit-again" data-act="repeat">Записаться снова</button>':
-     contextual?'<div class="visit-controls"><button class="vsmall" data-act="move">Перенести</button><button class="vsmall" data-act="cancel">Отменить запись</button></div>':
+     contextual?'<div class="visit-controls">'+connect+'<button class="vsmall" data-act="move">Перенести</button><button class="vsmall" data-act="cancel">Отменить запись</button></div>':
      actionLayout==='compact'?quickActions():'<div class="vpair"><button data-act="calendar">В календарь</button><button data-act="repeat">Записаться ещё</button></div>'
    content=`<section class="vblock visit-summary">${badge(row)}${calendar}<h2>${visitTime}</h2>${specialist}${note}${actions}</section>`
    content+=contextual&&!past?services.replace('</section>','<button class="vsmall book-again" data-act="repeat">Записаться ещё</button></section>'):services
-   if(id==='report')content+='<section class="vblock"><b>Документы</b><a href="example.pdf" target="_blank" rel="noopener">Заключение врача · PDF</a></section>'
+   if(id==='report')content+='<section class="vblock visit-docs"><b>Документы</b><a class="vsmall" href="example.pdf" target="_blank" rel="noopener"><img src="icons/visit-pdf.svg" width="20" height="20" alt="">Заключение врача · PDF</a></section>'
    content+=locationCard
    buttons=!past&&actionLayout==='classic'?foot(btn('move','Перенести'),btn('cancel','Отменить запись',true)):''
    if(step==='calendar') overlay=eventEditor(title,online?'Онлайн-консультация · UTC+4':address,visitTime)

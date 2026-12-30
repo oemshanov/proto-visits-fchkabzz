@@ -20,7 +20,7 @@ const upcoming=[
 const historyRows=[
  ['10 декабря, 12:00','Приём в клинике','Завершена','','vet247','h1'],
  ['3 декабря, 17:30','Груминг','Запись отменена','','grooming','h2'],
- ['21 ноября, 15:00','Приём в клинике','Завершена','','vet247','report']
+ ['21 ноября, 15:00','Приём в клинике','Завершена','','vet247',params.get('record')==='report'?'report':'h3']
 ];
 let mode, future, past, changes=[];
 export let pending=null;
@@ -74,6 +74,11 @@ export function confirmUpdate(){
   const id=apply(pending);pending=null;persist();return id;
 }
 setMode(reviewStart?'none':params.get('visits')??(installed?'none':'two'));
+if(historyDemo&&params.has('test')){
+  const channel={'cancel-vet':'vet247','cancel-online':'vet-online'}[params.get('record')];
+  const visit=future.find(r=>r[4]===channel);
+  if(visit)apply({kind:'cancel',id:visit[5],channel});
+}
 if(historyDemo&&scenario==='empty')past=past.filter(r=>r[4]!=='grooming');
 if(installed&&!reviewStart){
   try{
@@ -148,8 +153,8 @@ export function list(pets,history,focus){
  const tools=`<div class="visit-tools">
  <button data-act="sort-open" ${rows.length<2?'disabled':''} aria-label="Сортировка"><svg viewBox="0 0 24 24"><path d="M7 5v14m-3-3 3 3 3-3M17 19V5m-3 3 3-3 3 3"/></svg></button>
  ${chip('','Все')+chip('grooming','Груминг')+chip('vet247','Ветцентр')+([...past,...future].some(r=>r[4]==='vet-online')?chip('vet-online','Онлайн'):'')}</div>`
- const empty=source.length?'Нет записей по этой услуге':history?'История пока пуста':'Предстоящих записей нет'
- return tools+`<div class="vsegment"><button data-act="future-visits" aria-pressed="${!history}">Предстоящие</button><button data-act="history-visits" aria-pressed="${history}">Прошедшие</button></div><div class="vstack">${rows.map(r=>visitCard(r)).join('')||`<div class="vempty"><img src="img/empty-pet.png" width="250" alt=""><b>${empty}</b>${source.length?'':history?'Здесь появятся завершённые и отменённые записи':'Выберите услугу в разделе<br>«Ветеринария и груминг»'}</div>`}</div>`+
+ const empty=source.length?'Нет записей по этой услуге':history?'Прошедших записей нет':'Предстоящих записей нет'
+ return tools+`<div class="vsegment"><button data-act="future-visits" aria-pressed="${!history}">Предстоящие</button><button data-act="history-visits" aria-pressed="${history}">Прошедшие</button></div><div class="vstack">${rows.map(r=>visitCard(r)).join('')||`<div class="vempty"><img src="img/empty-pet.png" width="250" alt=""><b>${empty}</b>${source.length?'':history?'Здесь появятся завершённые и отменённые записи.':'Выберите услугу в разделе<br>«Ветеринария и груминг»'}</div>`}</div>`+
  (!source.length&&!history?'<button class="btn-primary vservices-link" data-act="visit-services">К услугам</button>':'')
 }
 

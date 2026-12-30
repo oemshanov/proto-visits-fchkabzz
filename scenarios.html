@@ -34,22 +34,34 @@ const groups=[
 ['Питомец',[
  ['Нет записей','state=mocks&visits=none'],['Одна запись','state=mocks&visits=one'],['Две записи','state=mocks&visits=two'],['Три записи','state=mocks&visits=many'],['Только прошедшие','state=mocks&visits=past'],['Без питомца и записей','state=empty&visits=none'],['Без питомца, с записью','state=empty&visits=one']]],
 ['Мои записи',[
- ['Нет предстоящих','review=history&case=future&visits=none'],['Нет прошедших','review=history&visits=none'],['Одна предстоящая','review=history&case=future&visits=one'],['Две предстоящие','review=history&case=future&visits=two'],['Все три направления','review=history&case=future&visits=many'],['Прошедшие и отменённые','review=history&visits=past'],['Сортировка','review=history&case=sort&step=sort-open'],['Нет записей по фильтру','review=history&case=empty']]],
+ ['Нет предстоящих','review=history&case=future&visits=none'],['Нет прошедших','review=history&visits=none'],['Одна предстоящая','review=history&case=future&visits=one'],['Две предстоящие','review=history&case=future&visits=two'],['Все три направления','review=history&case=future&visits=many'],['Прошедшие и отменённые','review=history&visits=past'],['Груминг · прошедшие','review=history&case=grooming'],['Ветцентр · прошедшие','review=history&case=vet247'],['Сортировка','review=history&step=sort-open'],['Сначала старые','review=history&case=oldest'],['Нет записей по фильтру','review=history&case=empty']]],
 ['Карточки записей',[
- ['Груминг','review=grooming'],['Ветцентр','review=clinic'],['Онлайн-консультация','review=yc&visits=many&record=o1'],['Две услуги за визит','review=clinic&case=pair'],['Напоминание от клиники','review=clinic&case=note'],['Без цены и специалиста','review=clinic&case=missing'],['Завершённый приём','review=history&record=h1'],['Отменённый груминг','review=history&record=h2']]],
+ ['Груминг','review=grooming'],['Ветцентр','review=clinic'],['Онлайн-консультация','review=yc&visits=many&record=o1'],['Две услуги за визит','review=clinic&case=pair'],['Напоминание от клиники','review=clinic&case=note'],['Без врача, цены и длительности','review=clinic&case=missing'],['Завершённый приём','review=history&record=h1'],['Отменённый груминг','review=history&record=h2'],['Отменённый приём в клинике','review=history&record=cancel-vet'],['Отменённая онлайн-консультация','review=history&visits=many&record=cancel-online']]],
 ['Действия с записью',[
- ['Перенос · выбор времени (предложение)','review=grooming&step=move'],['Перенос недоступен','review=clinic&step=move'],['Подтверждение отмены','review=grooming&step=cancel'],['После отмены','review=grooming&step=cancel&step=confirm'],['Добавление в календарь','review=grooming&step=calendar'],['Записаться ещё','review=grooming&step=repeat'],['Записаться снова после отмены','review=calendar']]],
+ ['Перенос · выбор времени (предложение)','review=grooming&step=move'],['Перенос недоступен','review=clinic&step=move'],['После отмены','review=grooming&step=cancel&step=confirm'],['Добавление в календарь','review=grooming&step=calendar'],['Записаться ещё','review=grooming&step=repeat'],['Записаться снова после отмены','review=calendar']]],
 ['Новая запись',[
  ['Карта ветцентров','review=map'],['Выбранный ветцентр','review=map&step=select-place'],['Приём в клинике · по услуге','review=map&step=select-place&step=choose-clinic'],['Приём в клинике · по врачу','review=map&step=select-place&step=choose-doctor'],['Выбор салона груминга','review=map&channel=grooming'],['Груминг · выбор времени','review=map&channel=grooming&step=select-place&step=show-slot'],['Ветеринар онлайн · выбор врача','review=yc&channel=vet-online'],['Онлайн · перед оплатой','review=yc&channel=vet-online&step=show-slot']]],
 ['Результаты действий',[
  ['Новая запись на груминг','review=map&visits=none&channel=grooming&step=select-place&step=show-slot&step=choose-slot&step=confirm'],
- ['Запись перенесена','review=grooming&step=move&step=choose-slot&step=confirm'],
+ ['Запись перенесена (предложение)','review=grooming&step=move&step=choose-slot&step=confirm'],['Событие добавлено в календарь','review=grooming&step=calendar&step=calendar-done'],
  ['Повторная запись после отмены','review=calendar&visits=past&step=choose-slot&step=confirm'],
  ['Ещё одна запись на груминг','review=grooming&visits=one&step=repeat&step=choose-slot&step=confirm']]],
 ['Ошибки',[
- ['Не загрузился список','review=history&case=error'],['Не открылась карточка','review=clinic&case=error'],['Не удалось обновить записи','review=grooming&error=1&step=cancel&step=confirm']]],
-['Варианты для обсуждения',[
- ['Четыре действия в ряд','review=grooming&actions=compact'],['Действия внизу экрана','review=clinic&actions=classic'],['Отмена через клинику','review=clinic&case=operator&step=cancel'],['На будущее · заключение врача','review=history&record=report']]]
+ ['Не загрузился список','review=history&case=error'],['Не открылась карточка','review=clinic&case=error'],['Не удалось обновить список','review=history&case=sync&visits=many']]],
+['Отмена · варианты',[
+ ['Подтверждение в приложении · груминг','review=grooming&step=cancel'],
+ ['Отмена через клинику','review=clinic&case=phone&step=cancel'],
+ ['Подтверждение в приложении · ветцентр','review=clinic&step=cancel']]],
+['Запись · варианты кнопок',[
+ ['01 · Груминг — основной вариант','review=grooming'],
+ ['01 · Ветцентр — основной вариант','review=clinic'],
+ ['02 · Груминг — четыре кнопки в ряд','review=grooming&actions=compact'],
+ ['02 · Ветцентр — четыре кнопки в ряд','review=clinic&actions=compact'],
+ ['03 · Онлайн — ссылка в СМС','review=yc&visits=many&record=o1'],
+ ['03 · Онлайн — кнопка «Подключиться», если Ветси передаёт ссылку','review=yc&visits=many&record=o1&actions=connect']]],
+['На будущее · вход в документы',[
+ ['Визит без заключения','review=history&record=h1'],
+ ['Визит с заключением · пример PDF','review=history&record=report']]]
 ]
 for(const [title,items] of groups){
  const group=document.createElement('details')

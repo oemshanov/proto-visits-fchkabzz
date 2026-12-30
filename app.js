@@ -1,6 +1,6 @@
 import {mountMap,clearMap} from './places.js'
-import {management,begin,resume,manageAction} from './manage.js?v=51';
-import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js?v=51';
+import {management,begin,resume,manageAction} from './manage.js?v=52';
+import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js?v=52';
 let focusVisit=null, railOffset=0;
 const railPositions=()=>Object.fromEntries([...document.querySelectorAll('.service-rail,.visit-rail')].map(r=>[r.className,r.scrollLeft]));
 let showHistory=false, returnScroll=0;
@@ -1243,6 +1243,7 @@ function sortMenu(){
  dialog.setAttribute('aria-label','Сортировка')
 }
 Object.assign(ACTIONS,{
+ 'connect-demo':()=>toast('Демо · видеозвонок не начнётся'),
  'service-filter':b=>{filters.service=b.dataset.key;render()},
  'sort-open':sortMenu,
  'dismiss-v':()=>{const modal=el('.vmodal');modal?.remove();modal?.restore?.()},'keep-v':()=>{},
@@ -1461,21 +1462,25 @@ if(preview==='calendar'||preview==='repeat'){
   state.screen='manage'
 }
 if(historyDemo&&scenario==='empty')Object.assign(filters,{service:'grooming'})
-if(historyDemo){state.screen='visits';state.pets=mockPets().slice(0,2);showHistory=!['future','sort'].includes(scenario)}
+if(historyDemo){state.screen='visits';state.pets=mockPets().slice(0,2);showHistory=!['future','sort','sync'].includes(scenario)}
 const demoParams=new URLSearchParams(location.search);
 if(demoParams.has('test')&&(ycDemo||historyDemo)){
   state.pets=mockPets().slice(0,2);state.cur=0;
-  const record=demoParams.get('record'),channel=demoParams.get('channel');
-  if(['h1','h2','report','o1'].includes(record)){
-    showHistory=record!=='o1';begin(record,null,'list');state.screen='manage';
+  if(historyDemo&&['vet247','grooming'].includes(scenario))filters.service=scenario;
+  if(historyDemo&&scenario==='oldest')filters.order='asc';
+  const requested=demoParams.get('record');
+  const record=({'cancel-vet':'v1','cancel-online':'o1'})[requested]||requested,channel=demoParams.get('channel');
+  if(['h1','h2','report','o1','v1'].includes(record)){
+    showHistory=historyDemo;begin(record,null,'list');state.screen='manage';
   }else if(['grooming','vet247','vet-online'].includes(channel)){
     begin(null,channel,'home');state.screen='manage';
   }
 }
 render();
 if(demoParams.has('test')&&(ycDemo||historyDemo)){
+  if(historyDemo&&scenario==='sync')toast('Не удалось обновить записи');
   for(const action of demoParams.getAll('step')){
-    if(!['move','cancel','repeat','calendar','sort-open','select-place','choose-clinic','choose-doctor','show-slot','choose-slot','confirm'].includes(action))break;
+    if(!['move','cancel','repeat','calendar','calendar-done','sort-open','select-place','choose-clinic','choose-doctor','show-slot','choose-slot','confirm'].includes(action))break;
     const button=document.querySelector('[data-act="'+action+'"]');
     if(!button||button.disabled)break;
     button.click();
