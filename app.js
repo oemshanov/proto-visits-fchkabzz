@@ -1,6 +1,6 @@
 import {mountMap,clearMap} from './places.js'
-import {management,begin,resume,manageAction} from './manage.js?v=49';
-import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js?v=49';
+import {management,begin,resume,manageAction} from './manage.js?v=50';
+import {preview,scenario,recovery,ycDemo,historyDemo,filters,clearHistory,installed,variant,headerLink,entry,list,serviceTile,serviceLink,serviceRail,bindRail,nextDemo,opensHistory} from './visits.js?v=50';
 let focusVisit=null, railOffset=0;
 const railPositions=()=>Object.fromEntries([...document.querySelectorAll('.service-rail,.visit-rail')].map(r=>[r.className,r.scrollLeft]));
 let showHistory=false, returnScroll=0;
@@ -1461,8 +1461,26 @@ if(preview==='calendar'||preview==='repeat'){
   state.screen='manage'
 }
 if(historyDemo&&scenario==='empty')Object.assign(filters,{service:'grooming'})
-if(historyDemo){state.screen='visits';state.pets=mockPets().slice(0,2);showHistory=true}
+if(historyDemo){state.screen='visits';state.pets=mockPets().slice(0,2);showHistory=!['future','sort'].includes(scenario)}
+const demoParams=new URLSearchParams(location.search);
+if(demoParams.has('test')&&(ycDemo||historyDemo)){
+  state.pets=mockPets().slice(0,2);state.cur=0;
+  const record=demoParams.get('record'),channel=demoParams.get('channel');
+  if(['h1','h2','report','o1'].includes(record)){
+    showHistory=record!=='o1';begin(record,null,'list');state.screen='manage';
+  }else if(['grooming','vet247','vet-online'].includes(channel)){
+    begin(null,channel,'home');state.screen='manage';
+  }
+}
 render();
+if(demoParams.has('test')&&(ycDemo||historyDemo)){
+  for(const action of demoParams.getAll('step')){
+    if(!['move','cancel','repeat','calendar','sort-open','select-place','choose-clinic','choose-doctor','show-slot','choose-slot','confirm'].includes(action))break;
+    const button=document.querySelector('[data-act="'+action+'"]');
+    if(!button||button.disabled)break;
+    button.click();
+  }
+}
 
 function showDemoHint(){
   const key='demo-FcHkABzZ-visits-hide-hint';
@@ -1471,8 +1489,10 @@ function showDemoHint(){
   if(!profile)return;
   const hint=document.createElement('aside');
   hint.className='demo-hint';
-  hint.innerHTML=`<strong>Как переключать записи в демо</strong>
-    <p id="demo-help">Нажимайте «Профиль», чтобы увидеть одну, две и три записи, затем только прошедшие. Ещё одно нажатие вернёт пустой список.</p>
+  hint.innerHTML=`<strong>Только для проверки прототипа</strong>
+    <p id="demo-help">В демо кнопка «Профиль» переключает сценарии по кругу. В приложении этой функции не будет.</p>
+    <p>Нет записей → одна → две → три → только прошедшие → снова нет записей.</p>
+    <a href="scenarios.html">Выбрать сценарий</a>
     <button class="demo-ok">Понятно</button><button class="demo-hide">Больше не показывать</button>`;
   nav.append(hint);
   nav.classList.add('demo-active');

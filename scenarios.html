@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Мои записи · Проверка прототипа</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf3f9;color:#111;font:16px/1.35 'Suisse Intl',sans-serif}
+main{margin:auto;max-width:620px;padding:calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 36px)}
+header{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+img{width:34px}h1{font-size:30px;margin:16px 0 6px;letter-spacing:-.7px}p{font-size:15px;margin:0 0 16px;color:#425369}
+a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:inherit;text-decoration:none;min-height:52px;font-weight:500}
+a:after{content:'';border:solid #796cf6;border-width:2px 2px 0 0;transform:rotate(45deg);width:7px;height:7px;flex-shrink:0;margin-right:3px}
+a+a{border-top:1px solid #ecf1f5}a:active,summary:active{background:#f4f3ff}
+.start{background:#111;color:white;border-radius:32px;justify-content:center;margin:20px 0}
+.start:after{display:none}
+details{border-radius:18px;background:white;margin:10px 0;overflow:hidden}
+summary{display:flex;align-items:center;gap:10px;list-style:none;padding:17px 16px;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:21px;margin-left:auto;line-height:1}
+details[open] summary:after{content:'−'}details[open] summary{border-bottom:1px solid #ecf1f5}
+small{font-size:13px;color:#546679;font-weight:400}
+footer{margin:22px 4px;color:#546679;font-size:14px}
+</style></head>
+<body><main>
+<header><img src="icons/sec-care.svg" alt="">Проверка прототипа</header>
+<h1>Мои записи</h1>
+<p>Это служебная страница. В приложении её не будет. Откройте нужный экран, а для возврата используйте «Назад» в браузере.</p>
+<a class="start" href="./?demo=review">Начать демо без записей</a>
+<div id="groups"></div>
+<footer>Все данные тестовые. Записи, переносы, отмены и оплата в прототипе не отправляются в клинику.</footer>
+</main><script>
+const groups=[
+['Питомец',[
+ ['Нет записей','state=mocks&visits=none'],['Одна запись','state=mocks&visits=one'],['Две записи','state=mocks&visits=two'],['Три записи','state=mocks&visits=many'],['Только прошедшие','state=mocks&visits=past'],['Без питомца и записей','state=empty&visits=none'],['Без питомца, с записью','state=empty&visits=one']]],
+['Мои записи',[
+ ['Нет предстоящих','review=history&case=future&visits=none'],['Нет прошедших','review=history&visits=none'],['Одна предстоящая','review=history&case=future&visits=one'],['Две предстоящие','review=history&case=future&visits=two'],['Все три направления','review=history&case=future&visits=many'],['Прошедшие и отменённые','review=history&visits=past'],['Сортировка','review=history&case=sort&step=sort-open'],['Нет записей по фильтру','review=history&case=empty']]],
+['Карточки записей',[
+ ['Груминг','review=grooming'],['Ветцентр','review=clinic'],['Онлайн-консультация','review=yc&visits=many&record=o1'],['Две услуги за визит','review=clinic&case=pair'],['Напоминание от клиники','review=clinic&case=note'],['Без цены и специалиста','review=clinic&case=missing'],['Завершённый приём','review=history&record=h1'],['Отменённый груминг','review=history&record=h2']]],
+['Действия с записью',[
+ ['Перенос · выбор времени (предложение)','review=grooming&step=move'],['Перенос недоступен','review=clinic&step=move'],['Подтверждение отмены','review=grooming&step=cancel'],['После отмены','review=grooming&step=cancel&step=confirm'],['Добавление в календарь','review=grooming&step=calendar'],['Записаться ещё','review=grooming&step=repeat'],['Записаться снова после отмены','review=calendar']]],
+['Новая запись',[
+ ['Карта ветцентров','review=map'],['Выбранный ветцентр','review=map&step=select-place'],['Приём в клинике · по услуге','review=map&step=select-place&step=choose-clinic'],['Приём в клинике · по врачу','review=map&step=select-place&step=choose-doctor'],['Выбор салона груминга','review=map&channel=grooming'],['Груминг · выбор времени','review=map&channel=grooming&step=select-place&step=show-slot'],['Ветеринар онлайн · выбор врача','review=yc&channel=vet-online'],['Онлайн · перед оплатой','review=yc&channel=vet-online&step=show-slot']]],
+['Результаты действий',[
+ ['Новая запись на груминг','review=map&visits=none&channel=grooming&step=select-place&step=show-slot&step=choose-slot&step=confirm'],
+ ['Запись перенесена','review=grooming&step=move&step=choose-slot&step=confirm'],
+ ['Повторная запись после отмены','review=calendar&visits=past&step=choose-slot&step=confirm'],
+ ['Ещё одна запись на груминг','review=grooming&visits=one&step=repeat&step=choose-slot&step=confirm']]],
+['Ошибки',[
+ ['Не загрузился список','review=history&case=error'],['Не открылась карточка','review=clinic&case=error'],['Не удалось обновить записи','review=grooming&error=1&step=cancel&step=confirm']]],
+['Варианты для обсуждения',[
+ ['Четыре действия в ряд','review=grooming&actions=compact'],['Действия внизу экрана','review=clinic&actions=classic'],['Отмена через клинику','review=clinic&case=operator&step=cancel'],['На будущее · заключение врача','review=history&record=report']]]
+]
+for(const [title,items] of groups){
+ const group=document.createElement('details')
+ group.open=title==='Питомец'
+ group.innerHTML='<summary>'+title+' <small>'+items.length+'</small></summary>'
+ for(const [text,query] of items){
+   const link=document.createElement('a')
+   link.href='./?test=1&'+query;link.textContent=text;group.append(link)
+ }
+ document.getElementById('groups').append(group)
+}
+</script></body></html>

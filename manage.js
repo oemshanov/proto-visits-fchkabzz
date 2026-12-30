@@ -1,5 +1,5 @@
 import {placesPage} from './places.js'
-import {lookup,previous,pending,available,enqueue,confirmUpdate,data,range,badge,clinicExample} from './visits.js?v=49'
+import {lookup,previous,pending,available,enqueue,confirmUpdate,data,range,badge,clinicExample} from './visits.js?v=50'
 let id,k,step,origin,kind,provider,stack,day,selected
 export function begin(key,channel,from){
  day=selected='';id=key;k=lookup(id)?.[4]||channel;origin=from;stack=[];kind='new'
